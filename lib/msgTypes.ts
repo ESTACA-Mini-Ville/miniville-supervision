@@ -34,4 +34,27 @@ export interface DestinationMessage extends BaseMessagePayload {
   destination_id: number;
 }
 
-export type MessagePayload = PoseMessage | DestinationMessage;
+export enum TrafficLightState {
+  A_GREEN = 1,
+  A_ORANGE = 2,
+  ALL_RED = 3,
+  B_GREEN = 4,
+  B_ORANGE = 5,
+}
+
+export interface ScheduleItem {
+  state: number;
+  start_time: number;
+  duration: number;
+}
+
+export interface TrafficLightStatus {
+  current_state: number;
+  timestamp: number;
+  schedule: ScheduleItem[];
+}
+
+export type MessagePayload =
+  | PoseMessage
+  | DestinationMessage
+  | TrafficLightStatus;
