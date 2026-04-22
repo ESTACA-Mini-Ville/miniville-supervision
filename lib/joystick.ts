@@ -20,9 +20,9 @@ export function readGamepadCommand(
   const axes = gp.axes ?? [];
   const buttons = gp.buttons ?? [];
 
-  // button 6 pressed convention from original python code
-  const btn6 = buttons[6];
-  const pressed = !!(btn6 && (btn6 as GamepadButton).pressed);
+  // button 4 pressed convention from original python code
+  const btn4 = buttons[4];
+  const pressed = !!(btn4 && (btn4 as GamepadButton).pressed);
 
   if (pressed) {
     let forward = axes[1] ?? 0; // python used axes[3]
